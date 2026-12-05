@@ -1150,7 +1150,6 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
     transform: none;
   }
   .civ-minimap-box.is-touch.is-open {
-    top: calc(max(12px, env(safe-area-inset-top)) + 102px);
     right: max(8px, env(safe-area-inset-right));
   }
 }
@@ -1544,12 +1543,34 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
 
 @media (orientation: portrait) {
   .has-touch-flight {
+    /* Some in-app browsers paint the status bar over the page but report a zero inset. */
+    --flight-hud-top: max(60px, calc(env(safe-area-inset-top, 0px) + 10px));
     --touch-stick-size: clamp(82px, 25vw, 137px);
     --touch-action-size: clamp(44px, 12vw, 62px);
   }
+  .has-touch-flight :is(.station-hud-left, .civ-top-right, .civ-minimap-box.is-touch:not(.is-open)) {
+    top: var(--flight-hud-top);
+  }
+  .has-touch-flight .station-hud-left {
+    max-height: calc(100% - var(--flight-hud-top) - var(--touch-stick-size) - 76px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    touch-action: pan-y;
+  }
   .has-touch-flight .civ-top-right { flex-direction: column-reverse; align-items: flex-end; }
   .has-touch-flight .civ-top-right > button { justify-content: center; }
-  .has-touch-flight .civ-ils { top: calc(max(12px, env(safe-area-inset-top)) + 102px); }
+  .has-touch-flight :is(.civ-ils, .civ-minimap-box.is-touch.is-open) {
+    top: calc(var(--flight-hud-top) + 102px);
+  }
+  .has-touch-flight .civ-intel-dialog {
+    top: calc(var(--flight-hud-top) + 50px);
+    max-height: calc(100% - var(--flight-hud-top) - 62px - env(safe-area-inset-bottom));
+  }
+  .has-touch-flight .civ-landed-dock {
+    top: var(--flight-hud-top);
+    max-height: calc(100% - var(--flight-hud-top) - 12px - env(safe-area-inset-bottom));
+  }
 }
 
 @media (orientation: landscape) and (max-height: 440px) {
