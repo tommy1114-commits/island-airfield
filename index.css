@@ -1,0 +1,1487 @@
+@import "tailwindcss";
+
+.flight-control-deck {
+  position: absolute;
+  z-index: 21;
+  inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.flight-stick, .flight-panel button { pointer-events: auto; touch-action: none; }
+
+.flight-stick {
+  position: relative;
+  flex: none;
+  width: clamp(84px, 24vw, 122px);
+  aspect-ratio: 1;
+  border: 1px solid #a8d8ff80;
+  border-radius: 50%;
+  background: radial-gradient(circle, #123b58e0 0 31%, #0b1a33dc 32% 66%, #234861d9 67%);
+  box-shadow: 0 2px 12px #07172670, inset 0 0 0 5px #0b1a3380;
+  cursor: grab;
+}
+
+.flight-stick:active { cursor: grabbing; }
+
+.flight-stick-knob {
+  position: absolute;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #d6edff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #d5edff, #5d8baf 65%, #254965);
+  box-shadow: 0 2px 8px #071726a0;
+  pointer-events: none;
+}
+
+.flight-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.flight-actions button {
+  position: static;
+  width: 100%;
+  height: clamp(39px, 8vh, 52px);
+  letter-spacing: normal;
+}
+
+.flight-panel {
+  width: min(270px, calc(100% - 96px));
+  margin-left: auto;
+  padding: 5px;
+  border: 1px solid #a8d8ff55;
+  border-radius: 9px;
+  background: #0b1a33dc;
+}
+
+.flight-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.flight-settings button {
+  min-height: 38px;
+  padding-inline: 2px;
+}
+
+.flight-settings button:disabled,
+.flight-control-deck [inert] { opacity: .45; }
+
+.flight-settings + .flight-actions {
+  margin-top: 5px;
+  border-top: 1px solid #a8d8ff55;
+  padding-top: 5px;
+}
+
+.flight-settings button[aria-pressed="true"] { background: #165754; }
+
+.flight-paused {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  background: #06132199;
+  text-align: center;
+  color: white;
+}
+
+.flight-paused strong { font-size: 1.5rem; }
+.flight-paused span { font-size: .8rem; }
+
+.flight-actions small, .flight-settings small {
+  display: block;
+  white-space: nowrap;
+  font-size: 9px;
+  line-height: 1;
+  color: #bbdcfa;
+}
+
+.flight-settings small { margin-top: 4px; }
+.flight-actions button { gap: 3px; }
+.flight-actions button span small { margin-top: 3px; }
+
+.flight-stick-keys {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6px;
+  text-align: center;
+  white-space: nowrap;
+  color: white;
+  font: 9px monospace;
+  pointer-events: none;
+}
+
+.flight-readouts {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: grid;
+  gap: 5px;
+  width: min(16rem, 61vw);
+  pointer-events: none;
+}
+
+.flight-readouts section[aria-label="島嶼巡航"] { pointer-events: auto; }
+
+.combat-readout {
+  padding: 7px 8px;
+  border: 1px solid #a8d8ff55;
+  border-radius: 5px;
+  background: #0b1a33dd;
+  color: #eff7ff;
+  font: 11px/1.4 monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.combat-health-row {
+  display: grid;
+  grid-template-columns: minmax(68px, auto) minmax(20px, 1fr) 26px;
+  align-items: center;
+  gap: 5px;
+}
+
+.combat-health-row progress { width: 100%; height: 7px; accent-color: #f68e80; }
+.combat-health-row.own-health progress { accent-color: #77e7b4; }
+.combat-health-row[data-targeting="true"] { color: #ffdf8c; }
+.combat-kills strong { color: #ffdf8c; }
+.enemy-health { margin-top: 4px; padding-top: 4px; border-top: 1px solid #ffffff33; }
+
+.keyboard-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 9px;
+}
+
+.keyboard-map div {
+  display: grid;
+  gap: 2px;
+  padding: 3px;
+  text-align: center;
+  background: #ffffff15;
+  border-radius: 4px;
+}
+.keyboard-map kbd { color: #bbdcfa; font-weight: 700; }
+
+.game-mode-screen {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: auto;
+  background: radial-gradient(ellipse at 70% 20%, #204766, #081522 70%);
+  color: #f2f8ff;
+}
+
+.game-mode-card {
+  width: min(100%, 420px);
+  padding: clamp(16px, 4vw, 29px);
+  border: 1px solid #72aac273;
+  border-radius: 12px;
+  background: #0b1d2ef5;
+}
+
+.game-mode-card h1, .game-mode-card h2 { font-size: clamp(22px, 4vw, 31px); font-weight: 700; }
+.game-mode-list { display: grid; gap: 8px; margin-top: 16px; }
+
+.game-mode-list button, .trial-buttons button {
+  cursor: pointer;
+  padding: 9px 13px;
+  border: 1px solid #6aa2bb80;
+  border-radius: 6px;
+  background: #18344d;
+  color: #fff;
+}
+.game-mode-list button:hover, .trial-buttons button:hover,
+.game-mode-list button:focus-visible, .trial-buttons button:focus-visible { background: #28536d; }
+.game-mode-list button { display: grid; gap: 3px; text-align: left; }
+.game-mode-list span { font-size: .8rem; color: #c4ddef; }
+
+.flight-mode-link { display: block; width: 100%; min-height: 28px; margin-bottom: 5px; }
+.trial-readout { display: grid; grid-template-columns: 1fr auto; gap: 3px; margin-top: 4px; }
+.trial-readout time { font-weight: 700; color: #9fffd2; }
+
+.trial-finish { position: absolute; inset: 0; z-index: 40; min-height: 0; background: #081522d9; cursor: auto; }
+.trial-card { display: grid; gap: 5px; text-align: center; }
+.trial-card time { font: 700 clamp(30px, 8vw, 54px)/1.15 monospace; color: #9fffd2; }
+.trial-screenshot { margin-top: 6px; font-size: .85rem; color: #c4ddef; }
+.trial-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+
+.flight-paused { z-index: 23; padding: 12px; }
+
+.pause-menu-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 5px 0;
+}
+
+.pause-menu-buttons button {
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid #87b3d1;
+  border-radius: 6px;
+  background: #16334d;
+  cursor: pointer;
+}
+
+.pause-menu-buttons button:focus, .pause-menu-buttons button:hover {
+  outline: 2px solid #abe3ff;
+  outline-offset: 2px;
+  background: #275b79;
+}
+
+.fighter-screen,
+.flight-control-deck,
+.flight-control-deck * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-pad-key, .touch-stick-label, .touch-ammo, .flight-control-deck .camera-stick { display: none; }
+
+@media (pointer: coarse), (max-width: 680px) {
+  .flight-control-deck {
+    --face-size: clamp(44px, 11vw, 60px);
+    --face-step: calc(var(--face-size) * .78);
+    --diamond-size: calc(var(--face-size) + 2 * var(--face-step));
+    --dock-bottom: 0px;
+    --left-stick-size: clamp(82px, 18vw, 125px);
+    --right-stick-size: clamp(64px, 14vw, 92px);
+    height: calc(var(--diamond-size) + 66px);
+    display: block;
+  }
+
+  .flight-control-deck .flight-panel,
+  .flight-control-deck .flight-actions { display: contents; }
+
+  .flight-control-deck .flight-stick {
+    position: absolute;
+    left: 0;
+    bottom: var(--dock-bottom);
+    width: var(--left-stick-size);
+  }
+
+  .flight-control-deck .camera-stick {
+    display: block;
+    width: var(--right-stick-size);
+    left: auto;
+    right: calc(var(--diamond-size) + 8px);
+  }
+
+  .flight-stick-keys {
+    font-size: 10px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px #071321;
+  }
+
+  .touch-stick-label { display: inline; }
+  .desktop-stick-label { display: none; }
+
+  .flight-control-deck button[data-pad] {
+    position: absolute;
+    inset: auto !important;
+    touch-action: none;
+    -webkit-user-drag: none;
+  }
+
+  .flight-control-deck .flight-actions [data-pad]:is([data-pad="a"], [data-pad="b"], [data-pad="x"], [data-pad="y"]) {
+    --pad-color: #8ae56a;
+    bottom: calc(var(--dock-bottom) + var(--pad-y) * var(--face-step)) !important;
+    right: calc(var(--pad-x) * var(--face-step)) !important;
+    width: var(--face-size);
+    height: var(--face-size);
+    gap: 0;
+    border: 2px solid var(--pad-color);
+    border-radius: 50%;
+    background: #092037ed;
+    box-shadow: 0 2px 7px #06132185;
+    font: 600 9px/1.12 system-ui, sans-serif;
+  }
+
+  .flight-actions [data-pad="a"] { --pad-x: 1; --pad-y: 0; }
+  .flight-actions [data-pad="b"] { --pad-x: 0; --pad-y: 1; }
+  .flight-actions [data-pad="x"] { --pad-x: 2; --pad-y: 1; }
+  .flight-actions [data-pad="y"] { --pad-x: 1; --pad-y: 2; }
+  .flight-control-deck .flight-actions [data-pad="b"] { --pad-color: #ff837b; }
+  .flight-control-deck .flight-actions [data-pad="x"] { --pad-color: #66ccff; }
+  .flight-control-deck .flight-actions [data-pad="y"] { --pad-color: #f8d573; }
+
+  .flight-actions [data-pad] .touch-pad-key {
+    display: block;
+    color: var(--pad-color, #d9f1ff);
+    font-size: 16px;
+    line-height: 1.05;
+  }
+
+  .flight-actions [data-pad] small,
+  .flight-actions [data-pad] > span[aria-hidden="true"] { display: none; }
+
+  .flight-control-deck .flight-actions [data-pad="lb"],
+  .flight-control-deck .flight-actions [data-pad="rt"] {
+    bottom: calc(var(--dock-bottom) + var(--diamond-size) + 4px) !important;
+    width: 73px;
+    height: 44px;
+    flex-direction: row;
+    gap: 5px;
+    border: 1px solid #abd8f4aa;
+    border-radius: 22px;
+    background: #0c2740e8;
+  }
+
+  .flight-control-deck .flight-actions [data-pad="lb"] { left: 0 !important; }
+  .flight-control-deck .flight-actions [data-pad="rt"] { right: 0 !important; }
+  .flight-actions [data-pad]:active { filter: brightness(1.35); }
+
+  .flight-control-deck .flight-settings {
+    position: absolute;
+    bottom: calc(var(--dock-bottom) + var(--diamond-size) + 6px);
+    right: 79px;
+    width: min(150px, calc(100% - 170px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flight-control-deck .flight-settings button { min-height: 44px; padding-inline: 2px; font-size: 9px; letter-spacing: 0; }
+  .flight-control-deck .flight-settings [data-pad="start"] {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    min-width: 84px;
+    background: #0b2440e8;
+  }
+  .flight-control-deck .flight-settings [data-pad="start"] small { display: block; }
+  .fighter-screen:has(.flight-stick) .flight-help-controls {
+    top: calc(max(8px, env(safe-area-inset-top)) + 49px) !important;
+  }
+  .flight-control-deck .flight-settings button:not([data-pad="start"]) small { display: none; }
+  .touch-ammo { display: block; margin-top: 3px; }
+
+  .flight-control-deck .flight-mode-link {
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--dock-bottom) + var(--diamond-size) + 51px);
+    width: auto;
+    min-height: 32px;
+    margin: 0;
+    background: #0b2440e8;
+  }
+}
+
+@media (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 680px) {
+  .fighter-screen:has(.flight-stick) { --separate-touch-deck: 1; }
+  .flight-control-deck:has(.flight-stick) {
+    --dock-bottom: max(12px, env(safe-area-inset-bottom));
+    inset: auto 0 0;
+    height: calc(var(--diamond-size) + var(--dock-bottom) + 89px);
+    border-top: 1px solid #a9dbfa70;
+    background: linear-gradient(160deg, #143651, #091a2c 76%);
+    pointer-events: auto;
+  }
+
+  .flight-control-deck .flight-stick { left: max(8px, env(safe-area-inset-left)); }
+  .flight-control-deck .camera-stick { left: auto; right: calc(var(--diamond-size) + 16px); }
+  .flight-control-deck .flight-actions [data-pad]:is([data-pad="a"], [data-pad="b"], [data-pad="x"], [data-pad="y"]) {
+    right: calc(8px + var(--pad-x) * var(--face-step)) !important;
+  }
+  .flight-control-deck .flight-actions [data-pad="lb"] { left: 8px !important; }
+  .flight-control-deck .flight-actions [data-pad="rt"] { right: 8px !important; }
+  .flight-control-deck .flight-settings { right: 89px; }
+  .flight-control-deck .flight-mode-link { left: 8px; }
+}
+
+/* ── Authentic Xbox / IINE Controller Badges ── */
+.xb-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  user-select: none;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.xb-badge.is-xs { min-width: 18px; height: 18px; padding: 0 4px; font-size: 10px; }
+.xb-badge.is-sm { min-width: 22px; height: 20px; padding: 0 5px; font-size: 10.5px; }
+.xb-badge.is-md { min-width: 26px; height: 24px; padding: 0 6px; font-size: 12px; }
+
+.xb-badge.is-face-a { border-radius: 999px; background: radial-gradient(circle at 35% 28%, #54e070, #1f9b3a); color: #ffffff; border: 1px solid #8ef4a3; }
+.xb-badge.is-face-b { border-radius: 999px; background: radial-gradient(circle at 35% 28%, #ff6b61, #c92d25); color: #ffffff; border: 1px solid #ffa49e; }
+.xb-badge.is-face-x { border-radius: 999px; background: radial-gradient(circle at 35% 28%, #57adff, #1d6fd1); color: #ffffff; border: 1px solid #96ccff; }
+.xb-badge.is-face-y { border-radius: 999px; background: radial-gradient(circle at 35% 28%, #ffe169, #d49b0e); color: #1d1603; border: 1px solid #fff0a8; }
+.xb-badge.is-trigger { border-radius: 6px 6px 9px 9px; background: linear-gradient(180deg, #324357, #172230); color: #e6f4ff; border: 1px solid #7fb7e2; }
+.xb-badge.is-bumper { border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #2b3a4b, #16202c); color: #d5ecff; border: 1px solid #6b99bd; }
+.xb-badge.is-stick { border-radius: 999px; background: radial-gradient(circle at 35% 30%, #314255, #121b27); color: #90d8ff; border: 1.5px solid #49a6ff; }
+.xb-badge.is-meta { border-radius: 999px; background: #16212f; color: #dbeeff; border: 1px solid #678aa6; font-size: 9px; }
+
+/* ── Compact Art-Directed Live-Sky Station Hub (75%+ Open Sky View!) ── */
+body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
+
+.station-stage {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  color: #f0f8ff;
+  font: 13px/1.38 system-ui, -apple-system, sans-serif;
+}
+
+.station-sky-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #2468b4;
+}
+.station-sky-canvas {
+  position: absolute;
+  display: block;
+}
+.station-sky-scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  /* Very subtle edge vignette only — keeps sky, islands, ocean & aircraft 100% crisp and bright! */
+  background: radial-gradient(ellipse at 60% 52%, transparent 56%, rgba(5, 18, 34, 0.28) 100%);
+}
+
+.station-title {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  margin-block: clamp(14px, 3.8dvh, 36px) 0;
+  margin-inline: max(304px, calc(50% - 300px)) max(12px, calc(50% - 300px));
+  pointer-events: none;
+}
+.station-title img {
+  display: block;
+  width: min(100%, 522px);
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 8px #06192d69);
+}
+.station-title::after {
+  content: "";
+  width: clamp(36px, 12%, 64px);
+  height: 4px;
+  margin-top: -6px;
+  background: linear-gradient(90deg, #9eebdf 25%, transparent 25% 38%, #fff3c6 38% 62%, transparent 62% 75%, #9eebdf 75%);
+  box-shadow: 0 2px 0 #183e55;
+}
+
+@media (max-width: 640px) {
+  .station-title {
+    margin-block-start: 12px;
+    margin-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+  }
+  .station-title img { width: min(100%, 410px); }
+}
+
+.mini-topbar {
+  position: relative;
+  z-index: 10;
+  padding-top: max(10px, env(safe-area-inset-top));
+  margin-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.mini-topbar > * { pointer-events: auto; }
+
+.mini-brand,
+.mini-stats,
+.mini-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 23, 41, 0.64);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(186, 230, 255, 0.28);
+  box-shadow: 0 4px 16px rgba(4, 14, 28, 0.28);
+}
+.mini-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #32b4e4, #175c8a);
+  font-size: 13px;
+}
+.mini-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(158, 255, 210, 0.16);
+  border: 1px solid rgba(158, 255, 210, 0.42);
+  color: #adffd8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mini-stats { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; gap: 11px; }
+.mini-stats .is-gold { color: #ffd978; }
+
+.mini-top-actions { padding: 3px 5px; gap: 5px; }
+.mini-tod { display: inline-flex; gap: 2px; }
+.mini-tod button,
+.mini-toggle-ui {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #cae4f6;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.mini-tod button.is-active {
+  background: rgba(169, 237, 205, 0.26);
+  color: #ffffff;
+}
+.mini-toggle-ui {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.mini-toggle-ui:hover,
+.mini-tod button:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Compact Left-Docked Floating Menu (only ~286px wide so center & right sky stay 100% open!) */
+.mini-dock {
+  position: absolute;
+  z-index: 10;
+  top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+  left: max(12px, env(safe-area-inset-left));
+  width: min(288px, calc(100vw - 24px));
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 13px;
+  background: rgba(7, 22, 39, 0.66);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(182, 228, 255, 0.28);
+  box-shadow: 0 10px 28px rgba(4, 12, 24, 0.38);
+  display: grid;
+  gap: 8px;
+}
+
+.mini-explore-btn {
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid #c9ffe6;
+  background: linear-gradient(135deg, #a9edcd, #5ad6b2);
+  color: #062726;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(72, 212, 168, 0.32);
+}
+.mini-explore-btn:hover,
+.mini-explore-btn:focus-visible {
+  filter: brightness(1.06);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.mini-status {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(16, 74, 66, 0.82);
+  border: 1px solid #6ee8b3;
+  color: #dcfff0;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.mini-save { display: grid; gap: 5px; font-size: 11px; color: #c9e6f8; }
+.mini-save p { margin: 0; line-height: 1.4; }
+.mini-save-options, .mini-save-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.mini-save button { flex: 1 0 auto; padding: 5px 6px; color: #e9f7ff; background: #153754; border: 1px solid #5b87a5; border-radius: 6px; cursor: pointer; }
+.mini-save button[aria-pressed="true"] { color: #092734; background: #a8ebd3; border-color: #a8ebd3; }
+.mini-save button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.mini-save button:disabled { opacity: 0.6; cursor: default; }
+
+.mini-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.mini-tabs button {
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #bedbf0;
+  padding: 5px 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mini-tabs button.is-active {
+  background: rgba(28, 78, 116, 0.9);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(154, 218, 255, 0.45);
+}
+
+.mini-job-list,
+.mini-hangar-list {
+  display: grid;
+  gap: 6px;
+}
+
+.mini-job {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(14, 41, 67, 0.66);
+  border: 1px solid rgba(154, 212, 248, 0.22);
+  border-left: 3px solid #63e6be;
+}
+.mini-job.is-blocked { opacity: 0.58; border-left-color: #6a879c; }
+.mini-job.is-practice { border: 1px solid #7fc3e6; }
+.mini-job-info { min-width: 0; flex: 1; }
+.mini-job-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #a6d5f2;
+}
+.mini-job-route strong { color: #9effd2; }
+.mini-reward { color: #ffd978; font-size: 11.5px; }
+.mini-job h3 { margin: 1px 0; font-size: 13.5px; font-weight: 800; color: #ffffff; }
+.mini-job small { display: block; font-size: 10.5px; color: #adcfe5; }
+
+.mini-job button {
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid #7fc3e6;
+  background: linear-gradient(180deg, #215980, #153c5a);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+}
+.mini-job button:hover:not(:disabled),
+.mini-job button:focus-visible,
+.mini-hangar-list button:hover:not(:disabled),
+.mini-hangar-list button:focus-visible {
+  background: linear-gradient(180deg, #2d76a6, #1d4e75);
+  outline: 2px solid #9effd2;
+  outline-offset: 1px;
+}
+.mini-job button:disabled,
+.mini-hangar-list button:disabled { opacity: 0.45; cursor: default; }
+
+.mini-hangar-list button {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(140, 198, 232, 0.32);
+  background: rgba(16, 46, 74, 0.72);
+  color: #f2f9ff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.mini-hangar-list button small { color: #ffd978; font-size: 11px; }
+.mini-hangar-list button.is-nextday {
+  background: rgba(29, 84, 102, 0.84);
+  border-color: #84d6e8;
+}
+
+.mini-plane-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(110, 198, 255, 0.16);
+  border: 1px solid rgba(110, 198, 255, 0.38);
+  color: #b8e4ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.mini-fleet-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8dd6ff;
+  margin-top: 2px;
+}
+.mini-hangar-list button.is-active-plane {
+  background: rgba(20, 88, 74, 0.8);
+  border-color: #82f0c0;
+}
+.mini-plane-desc {
+  display: block;
+  font-size: 10px !important;
+  color: #a9cce3 !important;
+  font-weight: 500;
+}
+
+.mini-pad-bar {
+  position: absolute;
+  z-index: 10;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 11px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 20, 35, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(176, 224, 255, 0.24);
+  font-size: 11px;
+  color: #d6ecfc;
+}
+.mini-pad-bar span { display: inline-flex; align-items: center; gap: 4px; }
+.mini-pad-bar .is-live { color: #9effd2; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .mini-dock {
+    top: auto;
+    bottom: 44px;
+    width: calc(100vw - 24px);
+    max-height: 40dvh;
+  }
+  .mini-plane-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(110, 198, 255, 0.16);
+  border: 1px solid rgba(110, 198, 255, 0.38);
+  color: #b8e4ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.mini-fleet-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8dd6ff;
+  margin-top: 2px;
+}
+.mini-hangar-list button.is-active-plane {
+  background: rgba(20, 88, 74, 0.8);
+  border-color: #82f0c0;
+}
+.mini-plane-desc {
+  display: block;
+  font-size: 10px !important;
+  color: #a9cce3 !important;
+  font-weight: 500;
+}
+
+.mini-pad-bar { left: 12px; justify-content: center; }
+}
+
+/* ── Civilian Archipelago Air Station Flight HUD (Compact) ── */
+.station-hud-left {
+  position: absolute;
+  z-index: 15;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  display: grid;
+  gap: 5px;
+  width: min(14.5rem, calc(100vw - 170px));
+}
+
+.civ-instrument-card,
+.civ-mission-card {
+  padding: 6px 9px;
+  border: 1px solid rgba(154, 212, 248, 0.32);
+  border-radius: 8px;
+  background: rgba(8, 23, 41, 0.72);
+  backdrop-filter: blur(6px);
+  color: #edf7ff;
+  font: 11.5px/1.35 system-ui, sans-serif;
+}
+
+.civ-instrument-head,
+.civ-mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.civ-phase-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #1b4363;
+  color: #d6eeff;
+}
+.civ-phase-badge.is-ground { background: #264860; color: #ffe08a; }
+.civ-phase-badge.is-ready { background: #135c47; color: #9effd0; }
+.civ-phase-badge.is-danger { background: #6b2222; color: #ffb3ad; }
+
+.civ-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.civ-gauges span { display: block; font-size: 10px; color: #9ec4df; }
+.civ-gauges strong { font-size: 15px; }
+.civ-gauges small { font-size: 10px; font-weight: 500; color: #b8d8ee; }
+
+.civ-throttle-track {
+  margin-top: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.civ-throttle-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5cc8ff, #8bffca 60%, #ff9d4d 100%);
+  transition: width 80ms linear;
+}
+
+.civ-meta-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  color: #bcd9ee;
+  font-variant-numeric: tabular-nums;
+}
+
+.civ-mission-head { font-size: 11px; color: #a7d4f2; }
+.civ-mission-next { margin-top: 4px; font-weight: 700; color: #9fffd2; }
+.civ-mission-hint { margin-top: 3px; font-size: 11px; color: #c4dff2; }
+.civ-mission-dir { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: #ffffff; }
+.civ-compass-arrow { display: inline-block; font-weight: 700; color: #ffd86b; }
+
+.civ-guidance {
+  margin: 7px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(190, 224, 246, 0.2);
+  color: #d8ebf8;
+}
+.civ-guidance.is-ready { color: #a9f5cf; }
+
+.civ-tutorial-invite {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.civ-tutorial-invite button {
+  cursor: pointer;
+  min-height: 29px;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.civ-invite-start {
+  border: 1px solid #81c3b1;
+  background: #244d51;
+  color: #d4fbe8;
+  font-weight: 650;
+}
+.civ-invite-start:hover { background: #335e62; }
+.civ-invite-start small { margin-left: 2px; color: #b7ddcf; }
+.civ-tutorial-invite .civ-invite-dismiss {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #bfd7eb;
+}
+.civ-tutorial-invite .civ-invite-dismiss:hover { color: #fff; }
+.civ-tutorial-invite button:focus-visible { outline: 2px solid #e7f4ff; outline-offset: 2px; }
+
+.civ-tutorial-card {
+  padding: 8px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(154, 224, 255, 0.45);
+  background: rgba(9, 25, 44, 0.92);
+  color: #eff7ff;
+  font: 12px/1.45 system-ui, sans-serif;
+}
+.civ-tutorial-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; font-size: 11px; color: #9ed2f2; }
+.civ-tutorial-actions { display: flex; gap: 6px; }
+.civ-tutorial-actions button {
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 216, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef7ff;
+  font-size: 11px;
+}
+.civ-tutorial-card h3 { margin-top: 6px; font-size: 14px; font-weight: 700; color: #9fffd2; }
+.civ-tutorial-card p { margin-top: 3px; color: #e2f1fc; }
+.civ-tutorial-bars { display: flex; gap: 4px; margin-top: 8px; }
+.civ-tutorial-bars span { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); }
+.civ-tutorial-bars span.done { background: #8bffc7; }
+.civ-tutorial-bars span.active { background: #ffd86b; }
+
+.civ-top-right {
+  position: absolute;
+  z-index: 30;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  gap: 6px;
+}
+.fighter-screen:not(.has-flight-pad) :is(.civ-top-right, .civ-bottom-bar) .xb-badge { display: none; }
+
+.civ-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(154, 212, 248, 0.38);
+  border-radius: 6px;
+  background: rgba(10, 28, 49, 0.82);
+  color: #eff7ff;
+  padding: 6px 10px;
+  font: 600 12px/1.1 system-ui, sans-serif;
+  white-space: nowrap;
+  transition: background 100ms ease, border-color 100ms ease;
+}
+.civ-intel-sub { margin: 0 0 8px; font-size: 11.5px; color: #9ed0f0; }
+.civ-pad-pair { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.civ-pad-pair code { font-family: monospace; font-size: 11px; color: #ffd87a; }
+.civ-btn:hover { background: rgba(24, 62, 94, 0.94); border-color: rgba(180, 230, 255, 0.65); }
+.civ-btn.is-active { background: #195f56; border-color: #84f2c7; }
+.civ-btn.is-accent { background: #a9edcd; color: #082927; border-color: #a9edcd; }
+.civ-btn.is-return { background: rgba(29, 58, 86, 0.88); border-color: #7cb6d9; }
+.civ-btn small { margin-left: 3px; opacity: .75; font-family: monospace; }
+
+.civ-intel-dialog {
+  position: absolute;
+  z-index: 26;
+  top: calc(max(12px, env(safe-area-inset-top)) + 42px);
+  right: max(12px, env(safe-area-inset-right));
+  width: min(25rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 212, 248, 0.5);
+  background: rgba(8, 23, 41, 0.95);
+  color: #edf7ff;
+  font: 12.5px/1.45 system-ui, sans-serif;
+  box-shadow: 0 10px 28px rgba(4, 12, 24, 0.65);
+}
+.civ-intel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.civ-intel-head strong { font-size: 14px; color: #9fffd2; }
+.civ-intel-close {
+  cursor: pointer;
+  border: 1px solid #6ba6c8;
+  border-radius: 5px;
+  background: #1a4463;
+  color: #ffffff;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.civ-intel-close:hover { background: #265f87; }
+.civ-intel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.civ-intel-grid div {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: grid;
+  gap: 2px;
+}
+.civ-intel-grid kbd { font-family: monospace; font-weight: 700; color: #ffd87a; font-size: 12px; }
+.civ-intel-grid span { font-size: 11.5px; color: #e2f1fc; }
+.civ-intel-tips { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: grid; gap: 5px; font-size: 12px; color: #c7e0f2; }
+.civ-intel-tips strong { color: #ffffff; }
+.civ-intel-tips code { background: rgba(255, 255, 255, 0.12); padding: 1px 4px; border-radius: 3px; color: #ffd87a; font-size: 11px; }
+
+.civ-minimap-box {
+  position: absolute;
+  z-index: 15;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 212, 248, 0.4);
+  background: rgba(8, 24, 43, 0.86);
+  color: #edf7ff;
+  font: 11px/1.2 system-ui, sans-serif;
+}
+.civ-minimap-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+.civ-minimap-head small { color: #9ec8e4; font-size: 10px; }
+.civ-minimap-canvas { display: block; width: 124px; height: 124px; border-radius: 6px; border: 1px solid rgba(168, 216, 255, 0.35); }
+.civ-minimap-targets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 5px; }
+.civ-minimap-targets button {
+  cursor: pointer;
+  border: 1px solid rgba(154, 212, 248, 0.35);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d7eeff;
+  padding: 3px 2px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.civ-minimap-targets button.is-selected { background: #165c49; border-color: #8bffc7; color: #b9ffe0; }
+
+.civ-bottom-stack {
+  position: absolute;
+  z-index: 15;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: calc(100vw - 196px);
+}
+.civ-pad-hud {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(154, 212, 248, 0.32);
+  background: rgba(8, 24, 43, 0.82);
+  backdrop-filter: blur(6px);
+  color: #e4f3ff;
+  font: 600 11.5px/1.1 system-ui, sans-serif;
+}
+.civ-pad-hud span { display: inline-flex; align-items: center; gap: 4px; }
+.civ-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.civ-edge-indicator {
+  position: absolute;
+  z-index: 14;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 11rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #8bffc7;
+  background: rgba(9, 34, 46, 0.88);
+  color: #c8ffe4;
+  font: 700 11.5px/1.1 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 12px rgba(4, 12, 24, 0.5);
+}
+.civ-edge-indicator.is-wp { border-color: #ffd86b; color: #ffebb0; }
+.civ-edge-arrow { display: inline-block; font-size: 11px; }
+.civ-edge-name { overflow: hidden; text-overflow: ellipsis; }
+
+.civ-toast {
+  position: absolute;
+  z-index: 22;
+  left: 50%;
+  top: 24%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid #8bffc7;
+  background: rgba(11, 48, 44, 0.92);
+  color: #e6fff4;
+  pointer-events: none;
+  animation: fj-note 2s ease-out forwards;
+}
+.civ-toast strong { font-size: 15px; }
+.civ-toast span { font-size: 12px; color: #b5ffe0; }
+
+.civ-landed-dock {
+  position: absolute;
+  z-index: 32;
+  top: calc(max(12px, env(safe-area-inset-top)) + 42px);
+  right: max(12px, env(safe-area-inset-right));
+  width: min(330px, calc(100vw - 24px));
+  max-height: calc(100dvh - 128px);
+  overflow-y: auto;
+}
+.civ-landed-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(154, 224, 255, 0.45);
+  background: rgba(8, 24, 41, 0.86);
+  backdrop-filter: blur(12px);
+  color: #eef7ff;
+  font: 12.5px/1.42 system-ui, sans-serif;
+  box-shadow: 0 12px 32px rgba(3, 10, 20, 0.55);
+}
+.civ-landed-card h2 { font-size: 19px; font-weight: 800; margin-top: 2px; }
+
+/* ── ILS Approach Localizer / Glideslope Indicator ── */
+.civ-ils {
+  position: absolute;
+  z-index: 16;
+  left: 50%;
+  top: max(12px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  width: 216px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(130, 224, 255, 0.42);
+  background: rgba(6, 20, 36, 0.93);
+  color: #e6f6ff;
+  font: 600 12px/1.35 system-ui, sans-serif;
+  pointer-events: none;
+}
+.civ-ils-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; margin-bottom: 5px; color: #9effd2; }
+.civ-ils-head small { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.civ-ils-scope {
+  position: relative;
+  height: 62px;
+  border-radius: 6px;
+  border: 1px solid rgba(154, 212, 248, 0.3);
+  background: radial-gradient(circle, rgba(22, 62, 92, 0.45), rgba(6, 18, 32, 0.82));
+  overflow: hidden;
+}
+.civ-ils-axis-h { position: absolute; inset-inline: 0; top: 50%; height: 1px; background: rgba(180, 226, 255, 0.25); }
+.civ-ils-axis-v { position: absolute; inset-block: 0; left: 50%; width: 1px; background: rgba(180, 226, 255, 0.25); }
+.civ-ils-loc-bar { position: absolute; inset-block: 6px; width: 2px; transform: translateX(-50%); background: rgba(132, 255, 198, 0.45); }
+.civ-ils-gs-bar { position: absolute; inset-inline: 6px; height: 2px; transform: translateY(-50%); background: rgba(255, 216, 107, 0.45); }
+.civ-ils-diamond {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 2px solid #ffd86b;
+  background: rgba(255, 216, 107, 0.35);
+  box-shadow: 0 0 8px rgba(255, 216, 107, 0.6);
+}
+.civ-ils-diamond.is-locked {
+  border-color: #82ffbe;
+  background: rgba(130, 255, 190, 0.55);
+  box-shadow: 0 0 10px #82ffbe;
+}
+.civ-ils-checks { display: grid; gap: 2px; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.civ-ils-checks div { display: flex; justify-content: space-between; gap: 6px; }
+.civ-ils-checks dt { color: #c6dff0; }
+.civ-ils-checks dd { margin: 0; text-align: right; }
+.civ-ils-checks .is-ready { color: #99f1c6; }
+.civ-ils-checks .is-warn { color: #ffdb9e; }
+.civ-ils-action { margin: 0; padding-top: 5px; border-top: 1px solid #3a5367; color: #edf7ff; }
+.civ-ils-light-key { margin: 0 0 4px; color: #c6dff0; font-size: 10.5px; }
+.fighter-screen:has(.civ-ils) .civ-toast { top: auto; bottom: calc(104px + env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  .civ-ils { left: auto; right: max(8px, env(safe-area-inset-right)); top: calc(max(12px, env(safe-area-inset-top)) + 50px); transform: none; width: 150px; padding: 6px 8px; }
+  .civ-ils-scope { height: 45px; }
+}
+@media (max-width: 520px) {
+  .civ-top-right { right: max(8px, env(safe-area-inset-right)); }
+  .civ-top-right .civ-btn { min-height: 44px; padding-inline: 7px; }
+  .civ-top-right .civ-btn small, .civ-top-right .xb-badge { display: none; }
+  .fighter-screen:has(.civ-ils) .civ-toast { top: auto; bottom: 165px; }
+}
+@media (max-height: 540px) {
+  .station-hud-left { max-height: calc(100% - 172px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
+  .civ-minimap-canvas { width: 80px; height: 80px; }
+  .civ-minimap-head small { display: none; }
+}
+@media (pointer: coarse) {
+  .civ-tutorial-invite button, .civ-tutorial-actions button { min-height: 44px; }
+}
+
+/* ── Touchdown Landing Grade Card ── */
+.civ-grade-card {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(154, 212, 248, 0.35);
+  background: rgba(14, 44, 68, 0.85);
+}
+.civ-grade-card.is-grade-S { border-color: #ffd978; background: rgba(66, 54, 14, 0.72); }
+.civ-grade-card.is-grade-A { border-color: #79f2be; background: rgba(14, 68, 52, 0.72); }
+.civ-grade-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.civ-grade-card.is-grade-S .civ-grade-badge { background: linear-gradient(135deg, #ffe27a, #e29b12); color: #241602; }
+.civ-grade-card.is-grade-A .civ-grade-badge { background: linear-gradient(135deg, #98ffd1, #27b47c); color: #05261b; }
+.civ-grade-card strong { display: block; font-size: 13px; color: #ffffff; }
+.civ-grade-card small { display: block; font-size: 11px; color: #c5e2f5; }
+.civ-grade-tip { margin: 5px 0 0; font-size: 12px; color: #e9f3fa; }
+.civ-grade-tip b { display: block; color: #ffdb9e; }
+
+.civ-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(6, 18, 32, 0.78);
+  backdrop-filter: blur(4px);
+}
+.civ-modal-card {
+  width: min(100%, 470px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid #598fad;
+  background: #0d2438;
+  color: #eef7ff;
+  font: 14px/1.5 system-ui, sans-serif;
+  box-shadow: 0 14px 36px rgba(3, 10, 20, 0.65);
+}
+.civ-modal-kicker { font-size: 12px; font-weight: 700; color: #9fffd2; letter-spacing: 0.06em; }
+.civ-modal-kicker.is-danger { color: #ff9c94; }
+.civ-modal-card h2 { font-size: 24px; font-weight: 750; margin-top: 2px; }
+.civ-delivery-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #6de8b2;
+  background: #12443c;
+  display: grid;
+  gap: 2px;
+}
+.civ-delivery-banner strong { color: #9fffd2; font-size: 15px; }
+.civ-modal-note { margin-top: 10px; color: #c4ddf0; font-size: 13px; }
+.civ-modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #12314a;
+  font-size: 12.5px;
+  text-align: center;
+}
+.civ-modal-stats strong { display: block; font-size: 16px; color: #ffffff; }
+.civ-modal-services { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.civ-modal-services button,
+.civ-modal-jobs button,
+.civ-modal-footer button {
+  cursor: pointer;
+  min-height: 38px;
+  border-radius: 7px;
+  border: 1px solid #5e93b0;
+  background: #183e59;
+  color: #f3f9ff;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.civ-modal-services button:hover:not(:disabled),
+.civ-modal-jobs button:hover:not(:disabled),
+.civ-modal-footer button:hover:not(:disabled) { background: #265b7d; }
+.civ-modal-services button:disabled,
+.civ-modal-jobs button:disabled { opacity: 0.45; cursor: default; }
+.civ-modal-jobs { margin-top: 12px; display: grid; gap: 7px; }
+.civ-modal-jobs h3 { font-size: 13.5px; color: #a8d4ef; }
+.civ-modal-job-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #355e78;
+  background: #122f46;
+}
+.civ-modal-job-row strong { display: block; font-size: 14px; }
+.civ-modal-job-row small { color: #b1d1e6; font-size: 11.5px; }
+.civ-modal-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.civ-modal-footer .is-primary { background: #a9edcd; color: #082927; border-color: #a9edcd; }
+.civ-modal-footer .is-primary:hover { background: #c5f7df; }
+
+.civ-touch-deck {
+  position: absolute;
+  z-index: 20;
+  inset-inline: calc(12px + env(safe-area-inset-left)) calc(12px + env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.has-touch-flight {
+  --touch-stick-size: clamp(90px, 29dvh, 154px);
+  --touch-action-size: clamp(48px, 14dvh, 72px);
+  --touch-rim: #a4d6ee;
+  --touch-ink: #f0f8ff;
+  --touch-base: rgba(10, 31, 51, 0.89);
+  min-height: 0;
+}
+
+.civ-touch-pilot { display: grid; justify-items: center; gap: 8px; }
+.civ-touch-camera { display: flex; align-items: flex-end; gap: clamp(8px, 1.5vw, 16px); }
+.civ-touch-throttle { display: flex; gap: 5px; }
+.civ-touch-actions {
+  display: grid;
+  grid-template-columns: repeat(2, var(--touch-action-size));
+  gap: 6px;
+}
+
+.civ-touch-stick, .civ-touch-btn { pointer-events: auto; touch-action: none; }
+.civ-touch-stick {
+  position: relative;
+  width: var(--touch-stick-size);
+  aspect-ratio: 1;
+  border: 2px solid var(--touch-rim);
+  border-radius: 50%;
+  background: rgba(10, 31, 51, 0.76);
+  box-shadow: inset 0 0 0 4px rgba(117, 182, 213, 0.17), 0 3px 10px #071c3166;
+}
+.civ-touch-stick[data-held="true"] { border-color: #def8ff; }
+.civ-touch-knob {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #a9d9ef;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #c5eafa, #6193b1 55%, #2b4e6a 100%);
+  box-shadow: 0 3px 8px #071a30ad;
+  pointer-events: none;
+}
+.civ-touch-stick-label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 9%;
+  text-align: center;
+  color: var(--touch-ink);
+  font-size: clamp(12px, 3.4dvh, 16px);
+  font-weight: 750;
+  text-shadow: 0 1px 3px #061526;
+  pointer-events: none;
+}
+.civ-touch-stick[data-held="true"] .civ-touch-stick-label { opacity: 0; }
+
+.civ-touch-btn {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--touch-rim);
+  border-radius: 999px;
+  background: var(--touch-base);
+  color: var(--touch-ink);
+  font: 750 clamp(13px, 3.5dvh, 16px)/1.05 system-ui, sans-serif;
+  box-shadow: 0 3px 8px #071c3155;
+  cursor: pointer;
+}
+.civ-touch-trigger { padding-inline: clamp(7px, 1.4vw, 15px); }
+.civ-touch-trigger[data-throttle="1"] { --touch-rim: #a2edcd; }
+.civ-touch-trigger[data-throttle="-1"] { --touch-rim: #ffcc98; }
+.civ-touch-trigger[data-held="true"] { color: #0b2131; background: var(--touch-rim); }
+.civ-touch-action { aspect-ratio: 1; gap: 3px; }
+.civ-touch-action small { font-size: 10px; color: #d5eafa; }
+.civ-touch-action.is-view { --touch-rim: #f4da83; }
+.civ-touch-action.is-center { --touch-rim: #98d7ff; }
+.civ-touch-action.is-flap { --touch-rim: #a2edcd; }
+.civ-touch-action.is-nav { --touch-rim: #cbbcff; }
+.civ-touch-action:active { background: #254966; }
+.civ-touch-btn:focus-visible { outline: 2px solid #eefaff; outline-offset: 3px; }
+
+.has-touch-flight .civ-top-right .civ-btn,
+.has-touch-flight .civ-intel-close,
+.has-touch-flight .civ-touch-tutorial,
+.has-touch-flight .pause-menu-buttons button { min-height: 44px; }
+.has-touch-flight .civ-top-right .xb-badge { display: none; }
+.has-touch-flight .civ-touch-pause { border-color: #a4d6ee; background: var(--touch-base); }
+.has-touch-flight .civ-intel-dialog { z-index: 31; touch-action: pan-y; }
+.has-touch-flight .civ-touch-tutorial { margin-top: 8px; }
+.has-touch-flight .civ-ils { top: calc(max(12px, env(safe-area-inset-top)) + 50px); }
+.has-touch-flight .station-hud-left { max-height: calc(100% - var(--touch-stick-size) - 84px - env(safe-area-inset-bottom)); }
+
+@media (orientation: portrait) {
+  .has-touch-flight {
+    --touch-stick-size: clamp(82px, 25vw, 137px);
+    --touch-action-size: clamp(44px, 12vw, 62px);
+  }
+  .has-touch-flight .civ-top-right { flex-direction: column-reverse; align-items: flex-end; }
+  .has-touch-flight .civ-top-right > button { justify-content: center; }
+  .has-touch-flight .civ-ils { top: calc(max(12px, env(safe-area-inset-top)) + 102px); }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+  .has-touch-flight .civ-instrument-card { padding-block: 5px; }
+  .has-touch-flight .civ-tutorial-invite,
+  .has-touch-flight .civ-mission-hint { display: none; }
+  .has-touch-flight .civ-ils {
+    left: auto;
+    right: max(8px, env(safe-area-inset-right));
+    transform: none;
+    width: min(180px, 28vw);
+  }
+  .has-touch-flight .civ-ils-scope { height: 34px; }
+  .has-touch-flight .civ-ils-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 10px; }
+  .has-touch-flight .civ-ils-checks div { display: grid; gap: 0; }
+  .has-touch-flight .civ-ils-checks dd { text-align: left; }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  .has-touch-flight .civ-flight-detail { display: none; }
+}
