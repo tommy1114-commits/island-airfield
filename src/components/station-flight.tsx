@@ -138,6 +138,7 @@ export function StationFlight({
   const modalBoxRef = useRef<HTMLDivElement>(null)
 
   const [airports, setAirports] = useState<Airport[]>([])
+  const [minimapOpen, setMinimapOpen] = useState(false)
   const [exploreTargetId, setExploreTargetId] = useState<string>('mist')
   const exploreTargetRef = useRef(exploreTargetId)
   exploreTargetRef.current = exploreTargetId
@@ -1364,22 +1365,34 @@ export function StationFlight({
         </div>
       )}
 
-      {/* Bottom-left: Archipelago Minimap */}
-      {!showTouch && (
-        <section className="civ-minimap-box" aria-label="群島雷達小地圖" onPointerDown={mine} onPointerMove={mine} onPointerUp={mine}>
-          <div className="civ-minimap-head">
-            <span>群島雷達</span>
-            <small>{contract ? '委託航線' : '點選導引機場'}</small>
-          </div>
-          <canvas ref={minimapRef} width={MINIMAP_PX} height={MINIMAP_PX} className="civ-minimap-canvas" />
-          {!contract && airports.length > 0 && (
+      {(!showTouch || (!paused && !intel && !landedModalAirportId && !crashedModal)) && (
+        <section className={`civ-minimap-box${showTouch ? ' is-touch' : ''}${showTouch && minimapOpen ? ' is-open' : ''}`} aria-label="群島雷達小地圖" onPointerDown={mine} onPointerMove={mine} onPointerUp={mine}>
+          {showTouch ? (
+            <button type="button" className="civ-minimap-toggle" aria-label={minimapOpen ? '收起小地圖' : '展開小地圖'} aria-expanded={minimapOpen} onClick={() => setMinimapOpen((open) => !open)}>
+              <span>{minimapOpen ? '收起地圖' : '小地圖'}</span>
+              <canvas ref={minimapRef} width={MINIMAP_PX} height={MINIMAP_PX} className="civ-minimap-canvas" />
+            </button>
+          ) : (
+            <>
+              <div className="civ-minimap-head">
+                <span>群島雷達</span>
+                <small>{contract ? '委託航線' : '點選導引機場'}</small>
+              </div>
+              <canvas ref={minimapRef} width={MINIMAP_PX} height={MINIMAP_PX} className="civ-minimap-canvas" />
+            </>
+          )}
+          {!contract && airports.length > 0 && (!showTouch || minimapOpen) && (
             <div className="civ-minimap-targets">
               {airports.map((a) => (
                 <button
                   key={a.id}
                   type="button"
                   className={exploreTargetId === a.id ? 'is-selected' : ''}
-                  onClick={() => { setExploreTargetId(a.id); wrapRef.current?.focus({ preventScroll: true }) }}
+                  onClick={() => {
+                    setExploreTargetId(a.id)
+                    if (showTouch) setMinimapOpen(false)
+                    wrapRef.current?.focus({ preventScroll: true })
+                  }}
                 >
                   {a.shortName}
                 </button>

@@ -818,6 +818,48 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
 .mini-pad-bar { left: 12px; justify-content: center; }
 }
 
+@media (orientation: landscape) and (max-height: 440px) {
+  .station-stage {
+    --station-left: max(10px, env(safe-area-inset-left));
+    --station-right: max(10px, env(safe-area-inset-right));
+    display: grid;
+    grid-template-columns: minmax(0, clamp(210px, 36vw, 268px)) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 16px;
+    padding: max(8px, env(safe-area-inset-top)) var(--station-right) max(8px, env(safe-area-inset-bottom)) var(--station-left);
+  }
+  .mini-topbar {
+    grid-area: 1 / 1 / 2 / -1;
+    margin: 0;
+    padding: 0 0 8px;
+    gap: 5px 8px;
+  }
+  .mini-top-actions { margin-inline-start: auto; max-width: 100%; flex-wrap: wrap; }
+  .mini-top-actions button { min-height: 32px; white-space: nowrap; }
+  .mini-dock {
+    position: relative;
+    grid-area: 2 / 1;
+    align-self: start;
+    inset: auto;
+    width: 100%;
+    max-height: 100%;
+    overscroll-behavior: contain;
+  }
+  .station-title {
+    grid-area: 2 / 2;
+    justify-self: end;
+    align-self: start;
+    width: min(100%, clamp(176px, 84dvh, 315px));
+    margin: 3px 0 0;
+  }
+  .station-title::after { margin-top: 0; }
+  .mini-pad-bar { left: auto; max-width: calc(100% - clamp(230px, 39vw, 290px)); }
+}
+
+@media (pointer: coarse) {
+  .mini-pad-bar:not(:has(.is-live)) { display: none; }
+}
+
 /* ── Civilian Archipelago Air Station Flight HUD (Compact) ── */
 .station-hud-left {
   position: absolute;
@@ -1068,6 +1110,50 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
   font-weight: 700;
 }
 .civ-minimap-targets button.is-selected { background: #165c49; border-color: #8bffc7; color: #b9ffe0; }
+
+.civ-minimap-box.is-touch {
+  --map-size: clamp(52px, 15dvh, 78px);
+  z-index: 24;
+  top: max(8px, env(safe-area-inset-top));
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+}
+.civ-minimap-box.is-touch.is-open { --map-size: clamp(96px, 35dvh, 150px); }
+.civ-minimap-toggle {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 100%;
+  color: inherit;
+  cursor: pointer;
+  font: 700 11px/1.2 system-ui, sans-serif;
+}
+.civ-minimap-box.is-touch .civ-minimap-canvas {
+  width: var(--map-size);
+  height: var(--map-size);
+}
+.civ-minimap-box.is-touch .civ-minimap-targets button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 11px;
+}
+.civ-minimap-toggle:focus-visible,
+.civ-minimap-box.is-touch .civ-minimap-targets button:focus-visible { outline: 2px solid #a9ddf5; }
+
+@media (orientation: portrait) {
+  .civ-minimap-box.is-touch {
+    --map-size: 52px;
+    right: calc(max(8px, env(safe-area-inset-right)) + 70px);
+    left: auto;
+    transform: none;
+  }
+  .civ-minimap-box.is-touch.is-open {
+    top: calc(max(12px, env(safe-area-inset-top)) + 102px);
+    right: max(8px, env(safe-area-inset-right));
+  }
+}
 
 .civ-bottom-stack {
   position: absolute;
