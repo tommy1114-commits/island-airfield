@@ -1543,8 +1543,8 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
 
 @media (orientation: portrait) {
   .has-touch-flight {
-    /* Some in-app browsers paint the status bar over the page but report a zero inset. */
-    --flight-hud-top: max(60px, calc(env(safe-area-inset-top, 0px) + 10px));
+    /* In-app browser chrome can fade below the reported status-bar inset. */
+    --flight-hud-top: max(100px, calc(env(safe-area-inset-top, 0px) + 40px));
     --touch-stick-size: clamp(82px, 25vw, 137px);
     --touch-action-size: clamp(44px, 12vw, 62px);
   }
@@ -1557,6 +1557,10 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
     overscroll-behavior: contain;
     scrollbar-width: thin;
     touch-action: pan-y;
+  }
+  .has-touch-flight :is(.civ-instrument-card, .civ-mission-card) {
+    background: rgba(8, 23, 41, 0.9);
+    backdrop-filter: none;
   }
   .has-touch-flight .civ-top-right { flex-direction: column-reverse; align-items: flex-end; }
   .has-touch-flight .civ-top-right > button { justify-content: center; }
