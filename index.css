@@ -818,6 +818,30 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
 .mini-pad-bar { left: 12px; justify-content: center; }
 }
 
+@media (min-width: 641px) {
+  .station-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: calc(44px + env(safe-area-inset-bottom));
+  }
+  .mini-topbar { grid-area: 1 / 1; }
+  .mini-dock {
+    position: relative;
+    grid-area: 2 / 1;
+    align-self: start;
+    inset: auto;
+    margin: 9px 0 0 max(12px, env(safe-area-inset-left));
+    max-height: calc(100% - 9px);
+    overscroll-behavior: contain;
+  }
+  .station-title { grid-area: 2 / 1; align-self: start; }
+}
+
+@media (min-width: 641px) and (pointer: coarse) and (min-height: 441px) {
+  .mini-topbar { padding-top: max(72px, calc(env(safe-area-inset-top) + 12px)); }
+}
+
 @media (orientation: landscape) and (max-height: 440px) {
   .station-stage {
     --station-left: max(10px, env(safe-area-inset-left));
@@ -841,6 +865,7 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
     grid-area: 2 / 1;
     align-self: start;
     inset: auto;
+    margin: 0;
     width: 100%;
     max-height: 100%;
     overscroll-behavior: contain;
@@ -858,6 +883,27 @@ body:has(.station-stage) { background: #2468b4; margin: 0; overflow: hidden; }
 
 @media (pointer: coarse) {
   .mini-pad-bar:not(:has(.is-live)) { display: none; }
+}
+
+.mini-pad-check {
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid #527b97;
+  border-radius: 7px;
+  background: #14334b;
+  color: #ddf1ff;
+  cursor: pointer;
+  text-align: start;
+  font-weight: 650;
+}
+.mini-pad-check.is-live { color: #a9edcd; border-color: #6cba9e; }
+.mini-pad-check:focus-visible { outline: 2px solid #e8f8ff; outline-offset: 2px; }
+.mini-pad-help {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #102c43;
+  color: #e2f2ff;
 }
 
 /* ── Civilian Archipelago Air Station Flight HUD (Compact) ── */

@@ -287,7 +287,9 @@ export function Station() {
   const [status, setStatus] = useState('')
   const [tab, setTab] = useState<'jobs' | 'hangar'>('jobs')
   const [minimized, setMinimized] = useState(false)
-  const [padConnected, setPadConnected] = useState(false)
+  const [padName, setPadName] = useState('')
+  const [showPadHelp, setShowPadHelp] = useState(false)
+  const padConnected = padName.length > 0
   const [saveMode, setSaveMode] = useState(false)
   const [importing, setImporting] = useState(false)
   const saveInput = useRef<HTMLInputElement>(null)
@@ -364,7 +366,8 @@ export function Station() {
 
     const poll = () => {
       const pad = pollStandardGamepad()
-      setPadConnected((cur) => (cur === pad.connected ? cur : pad.connected))
+      const name = pad.connected ? pad.id : ''
+      setPadName((cur) => cur === name ? cur : name)
       if (pad.connected) {
         const dir = pad.dpadY !== 0 ? pad.dpadY
           : pad.dpadX !== 0 ? pad.dpadX
@@ -380,7 +383,7 @@ export function Station() {
         if (pad.a && !prevA && btns.length > 0) {
           const active = document.activeElement instanceof HTMLButtonElement && menuShellRef.current?.contains(document.activeElement)
             ? document.activeElement
-            : btns[0]
+            : menuShellRef.current?.querySelector<HTMLButtonElement>('.mini-explore-btn:not(:disabled)') ?? btns[0]
           active.click()
         }
         if (pad.y && !prevY) setFlight({ kind: 'explore' })
@@ -555,7 +558,7 @@ export function Station() {
   }
 
   return (
-    <div className="station-stage" ref={menuShellRef}>
+    <div className="station-stage" ref={menuShellRef} tabIndex={-1}>
       <LiveSkyBackdrop timeOfDay={station.timeOfDay} weather={station.weather} aircraft={plane} />
 
       <header className="mini-topbar">
@@ -621,6 +624,26 @@ export function Station() {
             <span>✈ 自由探索起飛</span>
             <PadBadge code="Y" size="xs" />
           </button>
+
+          <button
+            type="button"
+            className={`mini-pad-check${padConnected ? ' is-live' : ''}`}
+            aria-expanded={showPadHelp}
+            aria-controls="station-pad-help"
+            onClick={() => {
+              setShowPadHelp((open) => !open)
+              menuShellRef.current?.focus({ preventScroll: true })
+            }}
+          >
+            {padConnected ? '手把已連線' : '連線手把'}
+          </button>
+          {showPadHelp && (
+            <div className="mini-pad-help" id="station-pad-help" role="status">
+              {padConnected
+                ? <>{padName} 已偵測。按 Y 自由起飛，飛行時用 RT 加速。</>
+                : <>尚未偵測到手把。先在 iPad 的藍牙設定配對，再用 Safari 直接開啟遊戲，回到頁面按一下手把按鍵。</>}
+            </div>
+          )}
 
           {status && <p className="mini-status" role="status">{status}</p>}
 

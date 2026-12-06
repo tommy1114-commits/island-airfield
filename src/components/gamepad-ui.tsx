@@ -66,8 +66,14 @@ function deadzone(v: number, dz = 0.17) {
   return (Math.sign(v) * (Math.abs(v) - dz)) / (1 - dz)
 }
 
+function buttonValue(b: GamepadButton | undefined) {
+  return b?.value || (b?.pressed ? 1 : 0)
+}
+
+let previousPad: { index: number; id: string } | undefined
+
 export function pollStandardGamepad(): StandardGamepadState {
-  if (typeof navigator === 'undefined' || !navigator.getGamepads) return EMPTY_PAD
+  if (typeof navigator === 'undefined' || !navigator.getGamepads || document.hidden) return EMPTY_PAD
   let pads: (Gamepad | null)[]
   try {
     pads = Array.from(navigator.getGamepads())
@@ -75,19 +81,29 @@ export function pollStandardGamepad(): StandardGamepadState {
     return EMPTY_PAD
   }
   let gp: Gamepad | null = null
+  let priority = -1
   for (const cand of pads) {
-    if (cand && cand.connected && (!gp || (cand.mapping === 'standard' && gp.mapping !== 'standard'))) {
+    if (!cand?.connected || cand.buttons.length < 4) continue
+    // An idle controller left paired must not mask the controller being played.
+    const active = cand.buttons.some((b) => buttonValue(b) > 0.1)
+      || cand.axes.slice(0, 4).some((axis) => Math.abs(axis) > 0.25)
+    const previous = previousPad?.index === cand.index && previousPad?.id === cand.id
+    const weight = Number(active) * 4 + Number(previous) * 2 + Number(cand.mapping === 'standard')
+    if (weight > priority) {
       gp = cand
+      priority = weight
     }
   }
-  if (!gp) return EMPTY_PAD
-  const btn = (i: number) => {
-    const b = gp!.buttons[i]
-    return b ? (b.value || (b.pressed ? 1 : 0)) : 0
+  if (!gp) {
+    previousPad = undefined
+    return EMPTY_PAD
   }
+  previousPad = { index: gp.index, id: gp.id }
+  const buttons = gp.buttons
+  const btn = (i: number) => buttonValue(buttons[i])
   return {
     connected: true,
-    id: gp.id || 'Xbox Controller',
+    id: gp.id || '藍牙手把',
     lx: deadzone(gp.axes[0] ?? 0),
     ly: deadzone(gp.axes[1] ?? 0),
     rx: deadzone(gp.axes[2] ?? 0),
